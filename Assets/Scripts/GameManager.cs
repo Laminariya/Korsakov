@@ -141,7 +141,7 @@ public class GameManager : MonoBehaviour
         str += por;
         if (isOn) str += "0300000000";
         else str += "0000000000";
-        Debug.Log("Mess House " + house);
+        Debug.Log("Mess House " + house+" "+isOn);
         bluetoothManager.AddMessage(str);
     }
 

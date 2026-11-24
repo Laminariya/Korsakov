@@ -19,7 +19,11 @@ public class MainPanel : MonoBehaviour
     public Button b_Korpus1;
     public Sprite Korpus1Off;
     public Sprite Korpus1On;
-    
+
+    public Button b_Parking;
+    public Sprite ParkingOff;
+    public Sprite ParkingOn;
+
     private int _countClick = 0;
     private float _timer = 0;
     
@@ -30,6 +34,7 @@ public class MainPanel : MonoBehaviour
         b_Osobennosti.onClick.AddListener(ShowOsobennosti);
         b_Otdelka.onClick.AddListener(ShowOtdelka);
         b_Korpus1.onClick.AddListener(OnLightKorpus1);
+        b_Parking.onClick.AddListener(OnLightParking);
         CardSection.Init();
         int k = 0;
         foreach (var image in LightSection)
@@ -48,7 +53,9 @@ public class MainPanel : MonoBehaviour
         {
             image.enabled = false;
         }
-        
+
+        b_Korpus1.image.sprite = Korpus1Off;
+        b_Parking.image.sprite = ParkingOff;
         _manager.MessageOffAllLight();
         _manager.MessageOnDemo();
     }
@@ -94,14 +101,30 @@ public class MainPanel : MonoBehaviour
         if (b_Korpus1.image.sprite == Korpus1Off)
         {
             b_Korpus1.image.sprite = Korpus1On;
-            _manager.MessageOffAllLight();
+           
             _manager.MessageOnHouse(1,1);
         }
         else
         {
             b_Korpus1.image.sprite = Korpus1Off;
-            _manager.MessageOffAllLight();
-            _manager.MessageOnDemo();
+
+            _manager.MessageOnHouse(1, 1, false);
+        }
+    }
+
+    private void OnLightParking()
+    {
+        if (b_Parking.image.sprite == ParkingOff)
+        {
+            b_Parking.image.sprite = ParkingOn;
+       
+            _manager.bluetoothManager.AddMessage("00050028FF000000");
+        }
+        else
+        {
+            b_Parking.image.sprite = ParkingOff;
+
+            _manager.bluetoothManager.AddMessage("0005002800000000");
         }
     }
 
