@@ -135,6 +135,21 @@ public class MyDataClass : MonoBehaviour
         }
 
 
+        // foreach (var myBuilding in _myData.Buildings)
+        // {
+        //     foreach (var mySection in myBuilding.MySections) 
+        //     {
+        //         if (mySection.Number == 3)
+        //         {
+        //             mySection.MyObjects.Sort((a,b)=>a.Number.CompareTo(b.Number));
+        //             for (int i = 1; i < 89; i++)
+        //             {
+        //                 if(mySection.MyObjects)
+        //             }
+        //         }
+        //     }
+        // }
+
         _manager.MyData = _myData;
         
     }
@@ -252,13 +267,24 @@ public class MyObject
             {
                 Section = 3;
                 NumberInSection = Number - 196;
-                NumberLight = NumberInSection - 11 + 200;
+                NumberLight = NumberInSection - 11;
+                
+                if(NumberLight>=27 && NumberLight <= 52) NumberLight -= 1;
+                else if(NumberLight>=53 && NumberLight <= 78) NumberLight -= 2;
+                else if(NumberLight>=79) NumberLight -= 3;
+                NumberLight += 200;
             }
             else if (Number <= 392)
             {
                 Section = 4;
                 NumberInSection = Number - 298;
-                NumberLight = NumberInSection - 10 + 300;
+                NumberLight = NumberInSection - 10;
+                
+                if(NumberLight>=25 && NumberLight <= 48) NumberLight -= 2;
+                else if(NumberLight>=49 && NumberLight <= 72) NumberLight -= 4;
+                else if(NumberLight>=73) NumberLight -= 6;
+                
+                NumberLight += 300;
             }
             else
             {
@@ -274,27 +300,41 @@ public class MyObject
             {
                 Section = 6;
                 NumberInSection = Number;
-                NumberLight = Number - 10 + 500;
+                NumberLight = Number - 10;
+                
+                if(NumberLight>=25 && NumberLight <= 48) NumberLight -= 1;
+                else if(NumberLight>=49 && NumberLight <= 72) NumberLight -= 2;
+                else if(NumberLight>=73) NumberLight -= 3;
+                
+                NumberLight += 500;
             }
             else if (Number <= 188)
             {
                 Section = 7;
                 NumberInSection = Number - 94;
-                NumberLight = NumberInSection - 10 + 600;
+                NumberLight = NumberInSection - 10;
+                
+                if(NumberLight>=25 && NumberLight <= 48) NumberLight -= 1;
+                else if(NumberLight>=49 && NumberLight <= 72) NumberLight -= 2;
+                else if(NumberLight>=73) NumberLight -= 3;
+                
+                NumberLight += 600;
             }
             else if (Number <= 272)
             {
                 Section = 8;
                 NumberInSection = Number - 188 + 2;
-                NumberLight = NumberInSection + 700;
+                NumberLight = NumberInSection + 700-2;
             }
             else
             {
                 Section = 9;
                 NumberInSection = Number - 274 + 5;
-                NumberLight = NumberInSection + 800;
+                NumberLight = NumberInSection + 800-3;
             }
         }
+        
+        //Debug.Log("Секция: "+Section+"/Этаж: /"+Floor+"  "+Number+"_"+NumberInSection+"_"+NumberLight);
     }
 
     public IEnumerator LoadSprites()

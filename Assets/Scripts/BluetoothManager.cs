@@ -52,13 +52,21 @@ public class BluetoothManager : MonoBehaviour
         b_GetPairedDevices.onClick.AddListener(GetPairedDevices);
         BluetoothName.text = "";
 
+        _timer = 0;
+        //GetPairedDevices();
+    }
+
+    public void InitConnection()
+    {
         if (PlayerPrefs.HasKey(_keyMac))
         {
             OnClickConnect(PlayerPrefs.GetString(_keyMac));
         }
-
-        _timer = 0;
-        //GetPairedDevices();
+        else
+        {
+            MenuPanel.SetActive(true);
+            GetPairedDevices();
+        }
     }
 
     private void Update()

@@ -92,6 +92,7 @@ public class GameManager : MonoBehaviour
     {
         
         Debug.Log("Load Panel");
+        bluetoothManager.InitConnection();
         string str = InfoStartPanel.text;
         int i = 0;
         foreach (var myObject in MyData.MyObjects)
@@ -102,8 +103,9 @@ public class GameManager : MonoBehaviour
         }
         loadPanel.SetActive(false);
         
-        bluetoothManager.MenuPanel.SetActive(true);
-        bluetoothManager.GetPairedDevices();
+        // bluetoothManager.MenuPanel.SetActive(true);
+        // bluetoothManager.GetPairedDevices();
+        
         InfoStartPanel.text += "Load Feed8..."+"\r\n";
     }
 

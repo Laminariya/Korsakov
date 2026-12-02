@@ -35,6 +35,7 @@ public class MainPanel : MonoBehaviour
         b_Otdelka.onClick.AddListener(ShowOtdelka);
         b_Korpus1.onClick.AddListener(OnLightKorpus1);
         b_Parking.onClick.AddListener(OnLightParking);
+        b_OpenBLE.onClick.AddListener(OnOpenBLE);
         CardSection.Init();
         int k = 0;
         foreach (var image in LightSection)
@@ -94,6 +95,9 @@ public class MainPanel : MonoBehaviour
                 }
             }
         }
+        
+        b_Korpus1.image.sprite = Korpus1Off;
+        b_Parking.image.sprite = ParkingOff;
     }
 
     private void OnLightKorpus1()
